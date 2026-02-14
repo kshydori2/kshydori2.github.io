@@ -1,239 +1,194 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>El Universo de Gwen 💜</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amada Gwen ❤️</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Georgia', serif; touch-action: none; }
+        
+        /* Capa de Texto y UI */
+        #ui-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; display: flex; flex-direction: column;
+            align-items: center; justify-content: space-between; padding: 40px 20px;
+            color: white; z-index: 100; text-align: center;
+        }
 
-<style>
-body{
-  margin:0;
-  overflow:hidden;
-  background: radial-gradient(circle at center, #0d001a, #000);
-  font-family: Arial, sans-serif;
-  color:white;
-}
+        .header h1 {
+            font-size: 3rem; margin: 0; color: #ff3385;
+            text-shadow: 0 0 20px #ff3385, 0 0 40px #ff3385;
+            animation: pulse 2s infinite;
+        }
 
-/* ESCENA */
-.scene{
-  width:100vw;
-  height:100vh;
-  position:relative;
-  overflow:hidden;
-}
+        .dedicatoria {
+            background: rgba(0, 0, 0, 0.7); padding: 20px; border-radius: 20px;
+            border: 1px solid #ff3385; max-width: 90%; font-size: 1.1rem;
+            line-height: 1.5; box-shadow: 0 0 20px rgba(255, 51, 133, 0.4);
+            pointer-events: auto;
+        }
 
-/* ESTRELLAS */
-.star{
-  position:absolute;
-  width:2px;
-  height:2px;
-  background:white;
-  border-radius:50%;
-  animation: twinkle 2s infinite alternate;
-}
+        /* Ositos Animados */
+        .bears-container {
+            position: absolute; bottom: 180px; width: 150px;
+            pointer-events: auto; z-index: 101;
+        }
 
-@keyframes twinkle{
-  from{opacity:0.2;}
-  to{opacity:1;}
-}
+        /* Reproductor de Música Estético */
+        .music-box {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(15px);
+            padding: 20px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.3);
+            pointer-events: auto; width: 85%; max-width: 350px;
+        }
 
-/* PLANETA */
-.planet{
-  width:230px;
-  height:230px;
-  background: radial-gradient(circle at 30% 30%, #d291ff, #3c096c);
-  border-radius:50%;
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  box-shadow:0 0 80px #bb66ff;
-  animation: rotatePlanet 30s linear infinite;
-}
+        .btn-upload {
+            background: linear-gradient(45deg, #ff3385, #ff85ad);
+            color: white; border: none; padding: 12px 25px;
+            border-radius: 50px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 51, 133, 0.4);
+            width: 100%; margin-bottom: 10px;
+        }
 
-@keyframes rotatePlanet{
-  from{transform:translate(-50%,-50%) rotate(0deg);}
-  to{transform:translate(-50%,-50%) rotate(360deg);}
-}
+        audio { width: 100%; filter: invert(1) hue-rotate(180deg); }
 
-/* ANILLO */
-.ring{
-  position:absolute;
-  width:320px;
-  height:320px;
-  border:2px solid rgba(255,150,255,0.5);
-  border-radius:50%;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%) rotateX(70deg);
-  box-shadow:0 0 30px #ff99ff;
-}
-
-/* ORBITA FRASES */
-.orbit{
-  position:absolute;
-  width:520px;
-  height:520px;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  animation: spin 40s linear infinite;
-}
-
-@keyframes spin{
-  from{transform:translate(-50%,-50%) rotate(0deg);}
-  to{transform:translate(-50%,-50%) rotate(360deg);}
-}
-
-.phrase{
-  position:absolute;
-  font-size:14px;
-  color:#ffccff;
-  white-space:nowrap;
-}
-
-/* OSITOS */
-.bear{
-  position:absolute;
-  font-size:18px;
-  animation: float 5s ease-in-out infinite;
-}
-
-@keyframes float{
-  0%{transform:translateY(0);}
-  50%{transform:translateY(-15px);}
-  100%{transform:translateY(0);}
-}
-
-/* MENSAJE SUPERIOR */
-.message{
-  position:absolute;
-  top:8%;
-  width:100%;
-  text-align:center;
-}
-
-.message h1{
-  font-size:50px;
-  margin:0;
-  color:#ff66cc;
-  text-shadow:0 0 30px #ff33cc;
-  animation: glow 2s infinite alternate;
-}
-
-@keyframes glow{
-  from{text-shadow:0 0 10px #ff33cc;}
-  to{text-shadow:0 0 40px #ff99ff;}
-}
-
-.message p{
-  font-size:20px;
-  max-width:700px;
-  margin:auto;
-  margin-top:10px;
-  line-height:1.6;
-}
-
-/* CONTROLES */
-.controls{
-  position:absolute;
-  bottom:20px;
-  width:100%;
-  text-align:center;
-}
-</style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="scene" id="scene"></div>
+    <div id="ui-layer">
+        <div class="header">
+            <h1>GWEN</h1>
+            <p style="letter-spacing: 5px; color: #ff85ad;">MI UNIVERSO ENTERO</p>
+        </div>
 
-<div class="message">
-<h1>GWEN 💜</h1>
-<p>
-Eres mi universo entero, mi estrella más brillante,
-mi cielo, mi luna y cada uno de mis sueños.
-Eres lo más hermoso que ha llegado a mi vida.
-Si el amor tuviera un nombre, sería el tuyo.
-Te amo infinitamente.
-</p>
-</div>
+        <div class="dedicatoria">
+            "Eres la razón por la que mi mundo brilla. En este infinito, tú eres mi única estrella. Te amo más de lo que las palabras pueden expresar. ❤️"
+        </div>
 
-<div class="planet"></div>
-<div class="ring"></div>
-<div class="orbit" id="orbit"></div>
+        <img src="https://media.tenor.com/7S_E6k9D_uUAAAAi/milk-and-mocha-bear-couple.gif" class="bears-container">
 
-<div class="controls">
-<input type="file" id="musicFile" accept="audio/*">
-<br><br>
-<audio id="player" controls></audio>
-</div>
+        <div class="music-box">
+            <p style="margin: 0 0 10px 0; font-size: 0.9rem;">✨ Dale play a nuestra historia:</p>
+            <button class="btn-upload" onclick="document.getElementById('audio-file').click()">ELEGIR MI CANCIÓN</button>
+            <input type="file" id="audio-file" accept="audio/*" style="display:none">
+            <audio id="player" controls style="display:none"></audio>
+        </div>
+    </div>
 
-<script>
-const scene = document.getElementById("scene");
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-/* ESTRELLAS */
-for(let i=0;i<400;i++){
-  let star = document.createElement("div");
-  star.className="star";
-  star.style.left=Math.random()*100+"vw";
-  star.style.top=Math.random()*100+"vh";
-  scene.appendChild(star);
+    <script>
+        let scene, camera, renderer, starField, galaxyGroup;
+        let isUserDragging = false;
+        let startX, startY;
 
-  if(Math.random()<0.04){
-    let bear = document.createElement("div");
-    bear.className="bear";
-    bear.innerHTML="🧸";
-    bear.style.left=star.style.left;
-    bear.style.top=star.style.top;
-    scene.appendChild(bear);
-  }
-}
+        const romantics = ["ERES PERFECTA", "TE AMO", "MI VIDA", "MI REINA", "SIEMPRE JUNTOS", "HERMOSA", "MAGIA", "DULZURA", "MI CIELO", "BONDAD"];
 
-/* FRASES */
-const phrases=[
-"Eres hermosa","Eres preciosa","Eres perfecta",
-"Eres mi amor","Eres mi cielo","Eres mi luna",
-"Eres mis estrellas","Eres mi destino",
-"Eres mi felicidad","Eres mi todo",
-"Eres mi princesa","Eres mi vida",
-"Eres mi sueño","Eres mi eternidad",
-"Eres mi alegría","Eres el amor de mi vida",
-"Eres increíble","Eres mi universo",
-"Eres mi luz","Eres lo más hermoso"
-];
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
+            camera.position.z = 200;
 
-const orbit=document.getElementById("orbit");
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.body.appendChild(renderer.domElement);
 
-phrases.forEach((text,i)=>{
-  let phrase=document.createElement("div");
-  phrase.className="phrase";
-  phrase.innerText=text;
+            galaxyGroup = new THREE.Group();
+            scene.add(galaxyGroup);
 
-  let angle=(i/phrases.length)*(2*Math.PI);
-  let radius=250;
+            // 1. Estrellas de fondo (Detalladas)
+            const sGeo = new THREE.BufferGeometry();
+            const sPos = new Float32Array(6000 * 3);
+            for(let i=0; i<18000; i++) sPos[i] = (Math.random() - 0.5) * 1200;
+            sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+            starField = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.2 }));
+            scene.add(starField);
 
-  let x=260+radius*Math.cos(angle);
-  let y=260+radius*Math.sin(angle);
+            // 2. Nube de Frases Neón
+            romantics.forEach((text) => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 512; canvas.height = 128;
+                ctx.fillStyle = '#fff'; ctx.font = 'Bold 55px Arial'; ctx.textAlign = 'center';
+                ctx.shadowColor = '#ff3385'; ctx.shadowBlur = 20;
+                ctx.fillText(text, 256, 80);
 
-  phrase.style.left=x+"px";
-  phrase.style.top=y+"px";
+                const texture = new THREE.CanvasTexture(canvas);
+                const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true }));
+                sprite.position.set((Math.random()-0.5)*400, (Math.random()-0.5)*400, (Math.random()-0.5)*400);
+                sprite.scale.set(80, 20, 1);
+                galaxyGroup.add(sprite);
+            });
 
-  orbit.appendChild(phrase);
-});
+            // 3. Corazones 3D Flotantes
+            const heartShape = new THREE.Shape();
+            heartShape.moveTo(0, 0);
+            heartShape.bezierCurveTo(0,-3,-5,-15,-20,-15); heartShape.bezierCurveTo(-35,-15,-35,10,-35,10);
+            heartShape.bezierCurveTo(-35,20,-25,35,0,50); heartShape.bezierCurveTo(25,35,35,20,35,10);
+            heartShape.bezierCurveTo(35,10,35,-15,20,-15); heartShape.bezierCurveTo(5,-15,0,-3,0,0);
 
-/* SUBIR CANCION */
-const input=document.getElementById("musicFile");
-const player=document.getElementById("player");
+            const hGeo = new THREE.ShapeGeometry(heartShape);
+            const hMat = new THREE.MeshBasicMaterial({ color: 0xff3385, side: THREE.DoubleSide });
 
-input.addEventListener("change",function(){
-  const file=this.files[0];
-  if(file){
-    const url=URL.createObjectURL(file);
-    player.src=url;
-    player.play();
-  }
-});
-</script>
+            for(let i=0; i<30; i++) {
+                const h = new THREE.Mesh(hGeo, hMat);
+                h.position.set((Math.random()-0.5)*500, (Math.random()-0.5)*500, (Math.random()-0.5)*500);
+                h.rotation.x = Math.PI; h.rotation.z = Math.random()*Math.PI;
+                h.scale.setScalar(Math.random()*0.15 + 0.05);
+                galaxyGroup.add(h);
+            }
 
+            // --- Controles Táctiles/Mouse ---
+            const handleStart = (x, y) => { isUserDragging = true; startX = x; startY = y; };
+            const handleMove = (x, y) => {
+                if(!isUserDragging) return;
+                galaxyGroup.rotation.y += (x - startX) * 0.005;
+                galaxyGroup.rotation.x += (y - startY) * 0.005;
+                startX = x; startY = y;
+            };
+
+            window.addEventListener('mousedown', e => handleStart(e.clientX, e.clientY));
+            window.addEventListener('touchstart', e => handleStart(e.touches[0].clientX, e.touches[0].clientY));
+            window.addEventListener('mousemove', e => handleMove(e.clientX, e.clientY));
+            window.addEventListener('touchmove', e => handleMove(e.touches[0].clientX, e.touches[0].clientY));
+            window.addEventListener('mouseup', () => isUserDragging = false);
+            window.addEventListener('touchend', () => isUserDragging = false);
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if(!isUserDragging) {
+                galaxyGroup.rotation.y += 0.002;
+                starField.rotation.y += 0.0003;
+            }
+            renderer.render(scene, camera);
+        }
+
+        // Música Local
+        document.getElementById('audio-file').onchange = function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const url = URL.createObjectURL(file);
+                const p = document.getElementById('player');
+                p.src = url; p.style.display = 'block'; p.play();
+                alert("¡Tu canción está lista! ❤️");
+            }
+        };
+
+        window.onresize = () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        };
+
+        init();
+    </script>
 </body>
 </html>
